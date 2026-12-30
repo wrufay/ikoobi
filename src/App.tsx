@@ -5,8 +5,11 @@ import { BookItem, type View } from './components/BookItem'
 import { BookSearch } from './components/BookSearch'
 import { Icon } from './components/Icon'
 import { ListNav } from './components/ListNav'
+import { Snow } from './components/Snow'
 import { ViewSwitch } from './components/ViewSwitch'
+import { Welcome } from './components/Welcome'
 import { useLibrary } from './hooks/useLibrary'
+import { useSnow } from './hooks/useSnow'
 import { useTheme } from './hooks/useTheme'
 import { pxPerPage } from './lib/bookWidth'
 import { CLUSTERS, DEFAULT_CLUSTER } from './lib/clusters'
@@ -16,6 +19,7 @@ const plural = (count: number, noun: string) => `${count.toLocaleString()} ${nou
 
 export function App() {
   const { theme, toggleTheme } = useTheme()
+  const { snowing, toggleSnow } = useSnow()
   const { books, clusterNames, addBook, updateBook, removeBook, renameCluster } = useLibrary()
   const [active, setActive] = useState<ClusterId | null>(null)
   const [view, setView] = useState<View>('grid')
@@ -46,7 +50,7 @@ export function App() {
           </button>
         </div>
         <div className="display">
-          <h1>readingviz</h1>
+          <h1>ikoob</h1>
           {selected && <p>{selected.title}</p>}
         </div>
         <ViewSwitch view={view} onChange={setView} />
@@ -85,6 +89,7 @@ export function App() {
       </aside>
 
       <main className="library" data-view={view}>
+        {visible.length === 0 && <p className="empty" aria-hidden="true">˖ ݁♬⋆.˚</p>}
         {visible.length > 0 && (
           <ul className="items">
             {visible.map((book) => (
@@ -100,13 +105,19 @@ export function App() {
           </ul>
         )}
       </main>
+      {snowing && <Snow />}
 
       <footer className="status">
         <p>
           {plural(visible.length, 'book')}, {plural(totalPages, 'page')}
         </p>
-        <button aria-label={theme === 'dark' ? 'Light mode' : 'Dark mode'} onClick={toggleTheme}><Icon name={theme === 'dark' ? 'light' : 'dark'} /></button>
+        <div className="status-buttons">
+          <button aria-label="Snow" aria-pressed={snowing} onClick={toggleSnow}><Icon name="snow" /></button>
+          <button aria-label={theme === 'dark' ? 'Light mode' : 'Dark mode'} onClick={toggleTheme}><Icon name={theme === 'dark' ? 'light' : 'dark'} /></button>
+        </div>
       </footer>
+
+      <Welcome />
     </div>
   )
 }

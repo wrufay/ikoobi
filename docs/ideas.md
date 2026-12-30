@@ -183,6 +183,24 @@ filling up as it is read.
 background and keep the login in the Mac's Keychain, so level 3 would need no separate
 backend. Existing books would have to be moved over from the browser once.
 
+## Better covers
+
+Open Library's covers are patchy. These are separate ideas, and each works without the others.
+
+- **Upload your own.** Choose an image file for a book, perhaps by clicking its cover in the
+  sidebar. The spine colour would be sampled from it as usual.
+  - A file, not a link: links break, and many sites block the access needed for the spine colour.
+  - Storage is the main limit. Shrinking images to about 400px wide should fit dozens in
+    localStorage. Covers for most books would need IndexedDB, as notebook photos would.
+  - Copyright is unlikely to matter while images stay in this browser. Look again before
+    hosting uploads, sharing libraries or publishing cover images.
+- **Pick another cover.** Choose from the covers of a book's other editions. This could be part
+  of the edition picker below. Still to decide: does picking an edition change the page count
+  only, or the cover too?
+- **Illustrated covers.** Give books without a cover a simple drawn design, chosen from the
+  title so it never changes. Inspired by [Sunny's Desk](https://github.com/sxnnywu/sunnys-desk),
+  which has no licence file, so draw our own.
+
 ## Other ideas
 
 - **Backup file.** Save the library to a file and load it back. Small to build, and worth doing

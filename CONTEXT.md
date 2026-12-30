@@ -1,4 +1,7 @@
-# readingviz
+# ikoob
+
+Formerly readingviz. The folder, repository, package name and localStorage keys still use the
+old name. **Don't rename the keys**: saved libraries would disappear.
 
 A personal, single-user space for thinking about which books to tackle this year.
 It is a mind map for books: put them all in view, group them, jot down why.
@@ -13,6 +16,21 @@ visually. Leave out labels, hints, taglines and explanations unless asked, even 
 something ambiguous. The user will add wording later. Book titles, authors and the user's own
 notes are content, so they stay. Icon-only controls still get an `aria-label`, which isn't
 visible.
+
+**Sprinkle in small text symbols now and then.** Use these, or variations on them, as
+decoration in the app:
+
+```
+˖ ݁♬⋆.˚
+⋆✴︎˚｡⋆
+✶⋆.˚
+⋮ ⌗ ┆
+.˚❆ .
+```
+
+Keep them occasional: one small cluster in a spot that suits it, such as the welcome note or an
+empty list, not on every screen. They are decoration, so never use one as the only sign of what
+a control does, and wrap them in `aria-hidden="true"` so screen readers skip them.
 
 **The user is learning, so leave the thinking to them where possible.**
 
@@ -47,6 +65,9 @@ of `docs/ideas.md` and describe it here, with its own doc if it needs explaining
 - **Details** for the selected book: page count, list, a free-form note
   and remove.
 - **Page counts** come from Open Library and can be edited.
+- **Welcome** is a small centred note with three short tips, shown until it is dismissed once.
+- **Snow** falls over the books, with a button in the status bar. It is on by default, but off
+  when the system asks for reduced motion. Using the button saves the choice.
 - **Dark mode** follows the system setting, checked when the page loads, until the toggle is
   used. Only the toggle saves a theme, so don't save it on load.
 
@@ -59,9 +80,9 @@ src/
   App.tsx        page layout, open list, view, selected book
   types.ts       Book, LibraryBook, ClusterId
   components/    Book3D (the 3D box), BookItem, BookFields, BookSearch, ListNav,
-                 ViewSwitch, Icon
+                 ViewSwitch, Welcome, Snow, Icon
   hooks/         useLibrary (all book data), useBookSearch, useSpineColour,
-                 useTheme, useLocalStorage
+                 useTheme, useSnow, useLocalStorage
   lib/           openLibrary (the only API code), clusters (list order, default),
                  bookWidth (the shared page scale), coverColour (spine colours)
   styles/        book3d.css (book geometry), app.css (this design)
@@ -76,7 +97,8 @@ npm run build    # type-check and production build
 ## Data
 
 Everything lives in this browser's localStorage, under `readingviz:books`,
-`readingviz:clusters` and `readingviz:theme`. Clearing site data erases it, and it does not
+`readingviz:clusters`, `readingviz:theme`, `readingviz:welcomed` and
+`readingviz:snow`. Clearing site data erases it, and it does not
 sync between browsers. Changing the shape of stored data must keep existing libraries
 working.
 

@@ -123,7 +123,7 @@ button { cursor: pointer; }
 .views button:first-child { border-radius: 5px 0 0 5px; }
 .views button:last-child { border-left: 0; border-radius: 0 5px 5px 0; }
 
-.views button[aria-pressed='true'] {
+.views button[aria-pressed='true'], .status button[aria-pressed='true'] {
   background: var(--control-on);
   box-shadow: inset 0 1px 4px rgb(0 0 0 / 0.5);
   color: #fff;
@@ -267,6 +267,19 @@ button { cursor: pointer; }
 .item-caption p { color: var(--stage-soft); }
 .item[data-selected='true'] .item-caption h2 { border-radius: 1rem; background: linear-gradient(var(--select-top), var(--select-bottom)); }
 
+/* Nothing in the open list */
+.empty { display: grid; place-items: center; width: 100%; height: 100%; min-height: 12rem; color: var(--stage-soft); font-size: 2.25rem; }
+
+/* Snow, in front of the books but never in the way of a click */
+.library, .snow { grid-area: 2 / 2; }
+.snow { z-index: 1; position: relative; overflow: hidden; container-type: size; color: #fff; pointer-events: none; user-select: none; }
+.snow span { position: absolute; top: -2rem; line-height: 1; animation: snowfall linear infinite; }
+
+@keyframes snowfall {
+  50% { transform: translate(var(--drift), calc(50cqh + 1rem)); }
+  to { transform: translate(0, calc(100cqh + 2rem)); }
+}
+
 /* Shelf: one row on a glossy floor, like Cover Flow */
 .library[data-view='shelf'] { display: grid; align-items: center; background: linear-gradient(#000 35%, var(--stage)); }
 .library[data-view='shelf'] .items { display: flex; align-items: flex-start; gap: 0.25rem; width: max-content; margin: auto; padding: 4rem 3rem; }
@@ -294,7 +307,35 @@ button { cursor: pointer; }
 
 .status { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; padding: 0.375rem 1rem; border-top: 1px solid var(--metal-edge); }
 .status p { grid-column: 2; text-align: center; }
-.status button { justify-self: end; border-radius: 5px; }
+.status-buttons { display: flex; justify-self: end; gap: 0.375rem; }
+.status button { border-radius: 5px; }
+
+/* First visit: a clipped note in the middle of the page */
+.welcome {
+  overflow: visible;
+  width: min(22rem, calc(100vw - 2rem));
+  margin: auto;
+  padding: 1.25rem 1.5rem 1rem;
+  border: 1px solid var(--metal-edge);
+  border-radius: 6px;
+  background: var(--sidebar);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.45);
+  color: var(--text);
+  animation: note 0.3s ease-out;
+}
+
+.welcome::backdrop { background: rgb(0 0 0 / 0.25); }
+.welcome h2, .welcome p { text-align: center; }
+.welcome h2 { font-size: 1.375rem; }
+.welcome h2 span { color: var(--soft); font-size: 1rem; font-weight: 400; }
+.welcome-clip { position: absolute; top: -2.1rem; left: 1rem; width: 4rem; rotate: -8deg; transform-origin: 50% 80%; animation: wiggle 0.7s 0.25s ease-in-out; }
+.welcome ul { display: grid; gap: 0.625rem; margin: 1rem 0; }
+.welcome li { display: flex; align-items: center; gap: 0.75rem; }
+.welcome li .icon { flex: none; color: var(--soft); }
+.welcome form { text-align: right; }
+
+@keyframes note { from { opacity: 0; translate: 0 -1.5rem; rotate: -2deg; } }
+@keyframes wiggle { 25% { transform: rotate(12deg); } 50% { transform: rotate(-8deg); } 75% { transform: rotate(4deg); } }
 
 @media (max-width: 1000px) {
   .chrome { grid-template-columns: auto minmax(0, 1fr) auto; }
@@ -307,6 +348,7 @@ button { cursor: pointer; }
   .display { padding: 0.375rem 0.5rem; }
   .sidebar { border-right: 0; }
   .library { min-height: 60vh; }
+  .snow { position: fixed; inset: 0; }
   .items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .status { grid-template-columns: 1fr auto; }
   .status p { grid-column: 1; text-align: left; }
@@ -319,4 +361,5 @@ button { cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) {
   .library { scroll-behavior: auto; }
+  .welcome, .welcome-clip { animation: none; }
 }
