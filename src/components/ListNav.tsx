@@ -25,7 +25,7 @@ export function ListNav({ books, listName, active, onSelect, onRename }: Props) 
       <ul>
         <li data-active={active === null}>
           <button className="lists-open" aria-pressed={active === null} onClick={() => select(null)}>
-            <span className="lists-name">All</span>
+            <span className="lists-name">all</span>
             <span className="lists-count">{books.length}</span>
           </button>
         </li>
@@ -62,6 +62,7 @@ export function ListNav({ books, listName, active, onSelect, onRename }: Props) 
                 {active === id && (
                   <button
                     className="lists-rename"
+                    data-tip="rename"
                     aria-label={`Rename ${listName(id)}`}
                     onClick={() => setDraft(listName(id))}
                   >

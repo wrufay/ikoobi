@@ -53,8 +53,8 @@ export function BookSearch({ libraryIds, onAdd }: Props) {
         <div className="search-panel">
           <p className="search-message" role="status">
             {search.status === 'loading' && '…'}
-            {search.status === 'error' && 'Couldn’t connect'}
-            {search.status === 'done' && search.results.length === 0 && 'Nothing found'}
+            {search.status === 'error' && 'couldn’t connect'}
+            {search.status === 'done' && search.results.length === 0 && 'nothing found'}
           </p>
           {search.status === 'done' && (
             <ul className="search-results">
@@ -74,6 +74,8 @@ export function BookSearch({ libraryIds, onAdd }: Props) {
                     </span>
                     <button
                       className="button"
+                      data-tip={added ? 'in your library' : 'add'}
+                      data-tip-side="left"
                       aria-disabled={added}
                       aria-label={added ? `${book.title} is in your library` : `Add ${book.title} to library`}
                       onClick={() => !added && onAdd(book)}

@@ -15,7 +15,8 @@ asks for it (see `docs/ideas.md`).
 visually. Leave out labels, hints, taglines and explanations unless asked, even if that makes
 something ambiguous. The user will add wording later. Book titles, authors and the user's own
 notes are content, so they stay. Icon-only controls still get an `aria-label`, which isn't
-visible.
+visible, and a one- to three-word tooltip through `data-tip`. Write any visible wording in plain lowercase. The
+user plans to rewrite it in their own voice.
 
 **Sprinkle in small text symbols now and then.** Use these, or variations on them, as
 decoration in the app:
@@ -28,8 +29,8 @@ decoration in the app:
 .˚❆ .
 ```
 
-Keep them occasional: one small cluster in a spot that suits it, such as the welcome note or an
-empty list, not on every screen. They are decoration, so never use one as the only sign of what
+Keep them occasional: one small cluster in a spot that suits it, not on every screen. The user
+found one alone in the middle of an empty list confusing, so keep them beside something. They are decoration, so never use one as the only sign of what
 a control does, and wrap them in `aria-hidden="true"` so screen readers skip them.
 
 **The user is learning, so leave the thinking to them where possible.**
@@ -65,7 +66,7 @@ of `docs/ideas.md` and describe it here, with its own doc if it needs explaining
 - **Details** for the selected book: page count, list, a free-form note
   and remove.
 - **Page counts** come from Open Library and can be edited.
-- **Welcome** is a small centred note with three short tips, shown until it is dismissed once.
+- **Welcome** is a small sheet under the toolbar with three short tips, shown until it is dismissed once.
 - **Snow** falls over the books, with a button in the status bar. It is on by default, but off
   when the system asks for reduced motion. Using the button saves the choice.
 - **Dark mode** follows the system setting, checked when the page loads, until the toggle is

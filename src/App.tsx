@@ -42,10 +42,10 @@ export function App() {
     <div className="window">
       <header className="chrome">
         <div className="transport">
-          <button aria-label="Previous book" disabled={visible.length === 0} onClick={() => step(-1)}>
+          <button aria-label="Previous book" data-tip="previous book" disabled={visible.length < 2} onClick={() => step(-1)}>
             <svg viewBox="0 0 24 16" aria-hidden="true"><path d="M12 1v14L1 8zM23 1v14L12 8z" /></svg>
           </button>
-          <button aria-label="Next book" disabled={visible.length === 0} onClick={() => step(1)}>
+          <button aria-label="Next book" data-tip="next book" disabled={visible.length < 2} onClick={() => step(1)}>
             <svg viewBox="0 0 24 16" aria-hidden="true"><path d="M1 1v14l11-7zM12 1v14l11-7z" /></svg>
           </button>
         </div>
@@ -89,7 +89,6 @@ export function App() {
       </aside>
 
       <main className="library" data-view={view}>
-        {visible.length === 0 && <p className="empty" aria-hidden="true">˖ ݁♬⋆.˚</p>}
         {visible.length > 0 && (
           <ul className="items">
             {visible.map((book) => (
@@ -112,8 +111,8 @@ export function App() {
           {plural(visible.length, 'book')}, {plural(totalPages, 'page')}
         </p>
         <div className="status-buttons">
-          <button aria-label="Snow" aria-pressed={snowing} onClick={toggleSnow}><Icon name="snow" /></button>
-          <button aria-label={theme === 'dark' ? 'Light mode' : 'Dark mode'} onClick={toggleTheme}><Icon name={theme === 'dark' ? 'light' : 'dark'} /></button>
+          <button aria-label="Snow" data-tip={snowing ? 'stop the snow' : 'let it snow'} data-tip-side="up" aria-pressed={snowing} onClick={toggleSnow}><Icon name="snow" /></button>
+          <button aria-label={theme === 'dark' ? 'Light mode' : 'Dark mode'} data-tip={theme === 'dark' ? 'light mode' : 'dark mode'} data-tip-side="up" onClick={toggleTheme}><Icon name={theme === 'dark' ? 'light' : 'dark'} /></button>
         </div>
       </footer>
 

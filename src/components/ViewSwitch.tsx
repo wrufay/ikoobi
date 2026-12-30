@@ -13,6 +13,7 @@ export function ViewSwitch({ view, onChange }: Props) {
         <button
           key={option}
           aria-label={option === 'grid' ? 'Grid' : 'Shelf'}
+          data-tip={option === 'grid' ? 'covers' : 'compare lengths'}
           aria-pressed={view === option}
           onClick={() => onChange(option)}
         >

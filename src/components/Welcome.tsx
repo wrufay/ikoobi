@@ -16,16 +16,14 @@ export function Welcome() {
   // The browser handles Escape and keeping focus inside. Both ways out fire onClose.
   return (
     <dialog ref={dialog} className="welcome" aria-labelledby="welcome-title" onClose={() => setWelcomed(true)}>
-      <img className="welcome-clip" src="/favicon-clip.png" alt="" />
-      <h2 id="welcome-title">Welcome! <span aria-hidden="true">⋆✴︎˚｡⋆</span></h2>
-      <p>Your books have been expecting you.</p>
+      <h2 id="welcome-title">what will you read?</h2>
       <ul>
-        <li><Icon name="search" />Hunt down a book and bring it home</li>
-        <li><Icon name="edit" />Click it and confess why you want it</li>
-        <li><Icon name="shelf" />Line them up to see who’s chunkiest</li>
+        <li><Icon name="search" />search for a book and add it</li>
+        <li><Icon name="edit" />click it to jot down why</li>
+        <li><Icon name="shelf" />line them up to compare lengths</li>
       </ul>
       <form method="dialog">
-        <button className="button">Let’s go!</button>
+        <button className="button">start</button>
       </form>
     </dialog>
   )

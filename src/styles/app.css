@@ -91,7 +91,8 @@ button { cursor: pointer; }
 }
 
 .transport button:active { background: var(--control-on); color: #fff; }
-.transport button:disabled { opacity: 0.5; cursor: default; }
+.transport button:disabled { cursor: default; }
+.transport button:disabled svg { opacity: 0.3; }
 .transport svg { width: 1.125rem; fill: currentColor; }
 
 .display {
@@ -244,6 +245,7 @@ button { cursor: pointer; }
   background: var(--field);
 }
 
+.fields label { display: grid; }
 .fields textarea { resize: vertical; }
 .fields-remove { justify-self: end; padding: 0.125rem 0; border: 0; background: none; }
 
@@ -266,9 +268,6 @@ button { cursor: pointer; }
 .item-caption h2 { font-weight: 700; }
 .item-caption p { color: var(--stage-soft); }
 .item[data-selected='true'] .item-caption h2 { border-radius: 1rem; background: linear-gradient(var(--select-top), var(--select-bottom)); }
-
-/* Nothing in the open list */
-.empty { display: grid; place-items: center; width: 100%; height: 100%; min-height: 12rem; color: var(--stage-soft); font-size: 2.25rem; }
 
 /* Snow, in front of the books but never in the way of a click */
 .library, .snow { grid-area: 2 / 2; }
@@ -310,36 +309,65 @@ button { cursor: pointer; }
 .status-buttons { display: flex; justify-self: end; gap: 0.375rem; }
 .status button { border-radius: 5px; }
 
-/* First visit: a clipped note in the middle of the page */
+/* Tooltips: pale yellow, like the Mac's. Add data-tip, and data-tip-side to move one. */
+[data-tip] { position: relative; }
+
+[data-tip]:focus-visible::after, [data-tip]:hover::after {
+  content: attr(data-tip);
+  content: attr(data-tip) / '';
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 0.375rem);
+  right: 0;
+  padding: 0.125rem 0.375rem;
+  border: 1px solid #8f8f7a;
+  background: #ffffcc;
+  box-shadow: 0 2px 5px rgb(0 0 0 / 0.35);
+  color: #1c1c1c;
+  font-size: 11px;
+  font-weight: 400;
+  text-shadow: none;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: tip 0.1s 0.5s backwards;
+}
+
+.transport [data-tip]:is(:hover, :focus-visible)::after { right: auto; left: 0; }
+[data-tip][data-tip-side='up']:is(:hover, :focus-visible)::after { top: auto; bottom: calc(100% + 0.375rem); }
+[data-tip][data-tip-side='left']:is(:hover, :focus-visible)::after { top: 0.2rem; right: calc(100% + 0.375rem); }
+
+@keyframes tip { from { opacity: 0; } }
+
+/* Touch screens hold on to :hover after a tap */
+@media (hover: none) { [data-tip]:hover::after { content: none; } }
+
+/* First visit: a sheet that drops from under the toolbar */
 .welcome {
-  overflow: visible;
   width: min(22rem, calc(100vw - 2rem));
-  margin: auto;
+  margin: 4.8rem auto auto;
   padding: 1.25rem 1.5rem 1rem;
   border: 1px solid var(--metal-edge);
-  border-radius: 6px;
+  border-top: 0;
+  border-radius: 0 0 6px 6px;
   background: var(--sidebar);
   box-shadow: 0 10px 30px rgb(0 0 0 / 0.45);
   color: var(--text);
-  animation: note 0.3s ease-out;
+  animation: sheet 0.25s ease-out;
 }
 
 .welcome::backdrop { background: rgb(0 0 0 / 0.25); }
-.welcome h2, .welcome p { text-align: center; }
-.welcome h2 { font-size: 1.375rem; }
-.welcome h2 span { color: var(--soft); font-size: 1rem; font-weight: 400; }
-.welcome-clip { position: absolute; top: -2.1rem; left: 1rem; width: 4rem; rotate: -8deg; transform-origin: 50% 80%; animation: wiggle 0.7s 0.25s ease-in-out; }
+.welcome h2 { text-align: center; }
 .welcome ul { display: grid; gap: 0.625rem; margin: 1rem 0; }
 .welcome li { display: flex; align-items: center; gap: 0.75rem; }
 .welcome li .icon { flex: none; color: var(--soft); }
 .welcome form { text-align: right; }
 
-@keyframes note { from { opacity: 0; translate: 0 -1.5rem; rotate: -2deg; } }
-@keyframes wiggle { 25% { transform: rotate(12deg); } 50% { transform: rotate(-8deg); } 75% { transform: rotate(4deg); } }
+@keyframes sheet { from { clip-path: inset(0 0 100%); translate: 0 -1rem; } to { clip-path: inset(0 -3rem -3rem); } }
 
 @media (max-width: 1000px) {
   .chrome { grid-template-columns: auto minmax(0, 1fr) auto; }
   .chrome .search { grid-column: 1 / -1; }
+  .welcome { margin-top: 7.35rem; }
 }
 
 @media (max-width: 720px) {
@@ -361,5 +389,5 @@ button { cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) {
   .library { scroll-behavior: auto; }
-  .welcome, .welcome-clip { animation: none; }
+  .welcome { animation: none; }
 }
