@@ -1,18 +1,26 @@
-import { useEffect } from 'react'
-import { useLocalStorage } from './useLocalStorage'
+import { useState } from 'react'
 
 type Theme = 'light' | 'dark'
 
+/**
+ * index.html picks the starting theme: the saved choice, or else the system setting.
+ * Only the toggle saves, so the app keeps following the system until it is used.
+ */
 export function useTheme() {
-  // index.html has already resolved the starting theme.
-  const [theme, setTheme] = useLocalStorage<Theme>(
-    'readingviz:theme',
+  const [theme, setTheme] = useState<Theme>(
     document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light',
   )
 
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme
-  }, [theme])
+  const toggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark'
+    document.documentElement.dataset.theme = next
+    setTheme(next)
+    try {
+      localStorage.setItem('readingviz:theme', JSON.stringify(next))
+    } catch (error) {
+      console.error('Could not save readingviz:theme', error)
+    }
+  }
 
-  return { theme, toggleTheme: () => setTheme((t) => (t === 'dark' ? 'light' : 'dark')) }
+  return { theme, toggleTheme }
 }

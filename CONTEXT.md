@@ -47,7 +47,8 @@ of `docs/ideas.md` and describe it here, with its own doc if it needs explaining
 - **Details** for the selected book: page count, list, a free-form note
   and remove.
 - **Page counts** come from Open Library and can be edited.
-- **Dark mode** follows the system setting until the toggle is used, then is remembered.
+- **Dark mode** follows the system setting, checked when the page loads, until the toggle is
+  used. Only the toggle saves a theme, so don't save it on load.
 
 ## Code
 
@@ -59,8 +60,8 @@ src/
   types.ts       Book, LibraryBook, ClusterId
   components/    Book3D (the 3D box), BookItem, BookFields, BookSearch, ListNav,
                  ViewSwitch, Icon
-  hooks/         useLibrary (all book data), useBookSearch, usePageBackfill,
-                 useSpineColour, useTheme, useLocalStorage
+  hooks/         useLibrary (all book data), useBookSearch, useSpineColour,
+                 useTheme, useLocalStorage
   lib/           openLibrary (the only API code), clusters (list order, default),
                  bookWidth (the shared page scale), coverColour (spine colours)
   styles/        book3d.css (book geometry), app.css (this design)

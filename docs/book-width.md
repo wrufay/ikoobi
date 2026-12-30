@@ -56,7 +56,6 @@ counted as editions. So:
   For books that matter, type in the count from the edition you would actually read.
 - Books with no page count show their cover on the shelf, not a spine, because a guessed width
   would be misleading.
-- Books saved before this feature get their counts looked up on the next visit.
 
 ## What it can't tell you
 
@@ -72,4 +71,4 @@ Ideas that build on page counts, including reading time and picking an edition, 
 - `src/lib/bookWidth.ts`: the shared scale
 - `src/styles/book3d.css`: the book's geometry
 - `src/components/Book3D.tsx`, `BookItem.tsx`: the book, and its ruler on the shelf
-- `src/lib/openLibrary.ts`, `src/hooks/usePageBackfill.ts`: page count lookups
+- `src/lib/openLibrary.ts`: page counts, which arrive with search results

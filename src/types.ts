@@ -7,8 +7,8 @@ export interface Book {
   author: string
   year?: number
   coverId?: number
-  /** null: no known page count. undefined: saved before page counts, not looked up yet. */
-  pages?: number | null
+  /** null: no known page count. */
+  pages: number | null
 }
 
 /** A book on the map, with the user's own thinking attached. */

@@ -7,7 +7,6 @@ import { Icon } from './components/Icon'
 import { ListNav } from './components/ListNav'
 import { ViewSwitch } from './components/ViewSwitch'
 import { useLibrary } from './hooks/useLibrary'
-import { usePageBackfill } from './hooks/usePageBackfill'
 import { useTheme } from './hooks/useTheme'
 import { pxPerPage } from './lib/bookWidth'
 import { CLUSTERS, DEFAULT_CLUSTER } from './lib/clusters'
@@ -17,9 +16,7 @@ const plural = (count: number, noun: string) => `${count.toLocaleString()} ${nou
 
 export function App() {
   const { theme, toggleTheme } = useTheme()
-  const { books, clusterNames, addBook, updateBook, fillPages, removeBook, renameCluster } =
-    useLibrary()
-  usePageBackfill(books, fillPages)
+  const { books, clusterNames, addBook, updateBook, removeBook, renameCluster } = useLibrary()
   const [active, setActive] = useState<ClusterId | null>(null)
   const [view, setView] = useState<View>('grid')
   const [selectedId, setSelectedId] = useState<string | null>(null)

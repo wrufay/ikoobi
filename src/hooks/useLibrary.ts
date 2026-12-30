@@ -14,11 +14,6 @@ export function useLibrary() {
       ),
     updateBook: (id: string, changes: Partial<Pick<LibraryBook, 'cluster' | 'note' | 'pages'>>) =>
       setBooks((all) => all.map((b) => (b.id === id ? { ...b, ...changes } : b))),
-    /** Only fills gaps, so a page count the user typed is never overwritten. */
-    fillPages: (pages: Map<string, number | null>) =>
-      setBooks((all) =>
-        all.map((b) => (b.pages === undefined && pages.has(b.id) ? { ...b, pages: pages.get(b.id) } : b)),
-      ),
     removeBook: (id: string) => setBooks((all) => all.filter((b) => b.id !== id)),
     renameCluster: (id: ClusterId, name: string) =>
       setClusterNames((names) => ({ ...names, [id]: name })),

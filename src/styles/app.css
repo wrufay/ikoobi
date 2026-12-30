@@ -216,7 +216,7 @@ button { cursor: pointer; }
 .lists-open:focus-visible, .lists-rename:focus-visible { outline-offset: -3px; outline-color: #fff; }
 .lists li[data-active='false'] .lists-open:focus-visible { outline-color: var(--focus); }
 
-.lists-rename { padding: 0.25rem 0.75rem 0.25rem 0; border: 0; background: none; font-weight: 400; text-decoration: underline; }
+.lists-rename { padding: 0.25rem 0.75rem 0.25rem 0; border: 0; background: none; font-weight: 400; }
 .lists form { flex: 1; padding: 0 0.75rem 0 1.25rem; }
 .lists form input { width: 100%; padding: 0.1rem 0.25rem; border: 0; background: var(--field); color: var(--text); }
 
@@ -245,7 +245,7 @@ button { cursor: pointer; }
 }
 
 .fields textarea { resize: vertical; }
-.fields-remove { justify-self: end; padding: 0.125rem 0; border: 0; background: none; text-decoration: underline; }
+.fields-remove { justify-self: end; padding: 0.125rem 0; border: 0; background: none; }
 
 /* The stage */
 .library { overflow: auto; scroll-behavior: smooth; background: var(--stage); color: var(--stage-text); --book-shadow: rgb(0 0 0 / 0.65); }
