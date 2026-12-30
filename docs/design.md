@@ -45,6 +45,8 @@ The library as a music collection, with 3D books in place of albums.
   suggest a comparison the data doesn't support.
 - The angle in the grid makes thickness a hint. Exact comparison belongs in the shelf view,
   where spines face the viewer. The rules in `book-width.md` still apply.
+- iTunes is the inspiration, not something to copy. Don't use Apple's logos, icons or images,
+  or put "iTunes" in the app's name. Move further from the look before any public launch.
 
 ## Open questions
 

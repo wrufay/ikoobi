@@ -185,6 +185,8 @@ backend. Existing books would have to be moved over from the browser once.
 
 ## Other ideas
 
+- **Backup file.** Save the library to a file and load it back. Small to build, and worth doing
+  early, because clearing the browser's data currently loses every book and note.
 - **Edition picker.** Click a page count, see the editions Open Library knows about, and pick
   the one you would actually read. This is the best fix for wrong page counts, and needs no
   key or backend.

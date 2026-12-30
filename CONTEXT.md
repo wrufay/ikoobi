@@ -78,3 +78,20 @@ Everything lives in this browser's localStorage, under `readingviz:books`,
 `readingviz:clusters` and `readingviz:theme`. Clearing site data erases it, and it does not
 sync between browsers. Changing the shape of stored data must keep existing libraries
 working.
+
+There is no backup. The saved books belong to one browser at one address, so opening the app
+on a different port shows an empty library.
+
+## Good to know
+
+- **One dev server at a time.** Vite refuses to start a second one for this project. If one is
+  already running, use it at http://localhost:5173.
+- **Test in a separate browser profile**, never the user's own, so their library isn't touched.
+- **There are no automated tests.** Changes have been checked by hand and with throwaway
+  browser scripts. After touching the 3D book, check that each unselected spine on the shelf is
+  still exactly pages x scale wide. That is the promise the app makes.
+- **The 3D geometry is delicate.** Everything in `book3d.css` follows from one angle, `--turn`,
+  and the spine/cover corner staying on the screen plane. Moving that corner makes perspective
+  distort the widths.
+- **Open Library is patchy.** Large covers sometimes fail when the medium one works, so
+  `Book3D` tries large, then medium, then a plain cover with the title.
