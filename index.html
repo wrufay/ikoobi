@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4'><path fill='%23011638' d='M0 0h2v4H0z'/><path fill='%23214E34' d='M2 0h2v4H2z'/></svg>" />
+    <title>readingviz</title>
+    <script>
+      // Set the theme before first paint so dark mode never flashes white.
+      // Keep the key in sync with src/hooks/useTheme.ts.
+      try {
+        var t = JSON.parse(localStorage.getItem('readingviz:theme'))
+      } catch (e) {}
+      document.documentElement.dataset.theme =
+        t === 'dark' || t === 'light' ? t : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
