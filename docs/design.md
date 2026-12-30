@@ -15,7 +15,7 @@ The library as a music collection, with 3D books in place of albums.
   appear in Firefox.
 - **Status bar:** number of books and total pages for the open list.
 - **Welcome:** a small note in the centre of the page on the first visit, held
-  by the binder clip from the favicon, and playful in tone.
+  by an iridescent binder clip, and playful in tone.
 - **Snow:** small, slow, see-through symbols over the stage. Decoration that can be turned off.
 - **Type:** Lucida Grande, the Mac system font of the time.
 - **Colour:** grey metal and iTunes blue for selection. Covers supply the rest.
