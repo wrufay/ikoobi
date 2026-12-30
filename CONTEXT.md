@@ -1,4 +1,4 @@
-# ikoob
+# ikoobi
 
 Formerly readingviz. The localStorage keys still use the old name. **Don't rename the keys**:
 saved libraries would disappear.

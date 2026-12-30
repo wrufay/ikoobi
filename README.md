@@ -1,10 +1,10 @@
-# book
+# ikoobi 🔖
 
 **how to run:**
 
 ```
-git clone https://github.com/wrufay/ikoob
-cd ikoob
+git clone https://github.com/wrufay/ikoobi
+cd ikoobi
 npm i
 npm run dev
 ```

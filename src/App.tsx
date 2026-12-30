@@ -50,7 +50,7 @@ export function App() {
           </button>
         </div>
         <div className="display">
-          <h1>ikoob</h1>
+          <h1>ikoobi</h1>
           {selected && <p>{selected.title}</p>}
         </div>
         <ViewSwitch view={view} onChange={setView} />
