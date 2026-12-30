@@ -1,7 +1,7 @@
 # ikoob
 
-Formerly readingviz. The folder, repository, package name and localStorage keys still use the
-old name. **Don't rename the keys**: saved libraries would disappear.
+Formerly readingviz. The localStorage keys still use the old name. **Don't rename the keys**:
+saved libraries would disappear.
 
 A personal, single-user space for thinking about which books to tackle this year.
 It is a mind map for books: put them all in view, group them, jot down why.

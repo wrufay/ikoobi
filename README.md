@@ -3,8 +3,8 @@
 **how to run:**
 
 ```
-git clone https://github.com/wrufay/readingviz
-cd readingviz
+git clone https://github.com/wrufay/ikoob
+cd ikoob
 npm i
 npm run dev
 ```
