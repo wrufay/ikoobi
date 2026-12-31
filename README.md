@@ -1,19 +1,22 @@
 # ikoobi 🔖
-#### i started reading a book and then made this instead of reading the book
+i started reading a book and then made this instead of reading the book !!!
 
 
 ### purpose:
-a place to compare books, specifically their lengths. visualized in this library inspired by [old ITunes UI](https://ca.pinterest.com/pin/815784920050785935/).
+a place to compare books, specifically their lengths. visualized in this library inspired by [old ITunes UI](https://ca.pinterest.com/pin/815784920050785935/). perhaps, [Libby](https://libbyapp.com/shelf) integrations coming soon.
 
 
 ### demo images
 
 ![searching for ulysses, with two books in the grid](docs/images/search.png)
-searching for ulysses
+adding book to library
 
 ![the brothers karamazov on the shelf, facing forward, with its details in the sidebar](docs/images/shelf.png)
+viewing book on shelf
 
 ![the spine of the brothers karamazov, 812 pages wide](docs/images/spine.png)
+this one is chunky icl
+
 
 
 ### how to run locally
@@ -24,9 +27,6 @@ cd ikoobi
 npm i
 npm run dev
 ```
-
-### instructions
-search for a book and add it to your library. then see who's chunkiest!! more features soon, including [Libby](https://libbyapp.com/shelf) connections.
 
 ### comments?
 email mí *f26wu@uwaterloo.ca* 
